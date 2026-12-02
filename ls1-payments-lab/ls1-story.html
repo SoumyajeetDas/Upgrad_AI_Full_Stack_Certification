@@ -1,0 +1,508 @@
+<title>Half a Paisa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column in six parts; the branch map is a vertical commit line, one stop per demo branch. */
+:root {
+  --paper: #f5f7f8;
+  --sheet: #ffffff;
+  --ink: #142028;
+  --muted: #56656f;
+  --rule: #d9e0e4;
+  --accent: #0b6e69;
+  --accent-soft: #dcefed;
+  --bad: #b3261e;
+  --bad-soft: #fbe5e3;
+  --good: #1d6b3a;
+  --good-soft: #e1f1e6;
+  --term: #142028;
+  --term-ink: #dfe7eb;
+
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --s-xs: 0.8125rem;
+  --s-sm: 0.9375rem;
+  --s-md: 1.0625rem;
+  --s-lg: 1.375rem;
+  --s-xl: 2.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f171c; --sheet: #16212a; --ink: #e3eaee; --muted: #93a3ad; --rule: #2a3843;
+    --accent: #5cc8c0; --accent-soft: #163a3a;
+    --bad: #f28b82; --bad-soft: #3a1f1e; --good: #7fd19b; --good-soft: #17331f;
+    --term: #0a1115; --term-ink: #dfe7eb;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f171c; --sheet: #16212a; --ink: #e3eaee; --muted: #93a3ad; --rule: #2a3843;
+  --accent: #5cc8c0; --accent-soft: #163a3a;
+  --bad: #f28b82; --bad-soft: #3a1f1e; --good: #7fd19b; --good-soft: #17331f;
+  --term: #0a1115; --term-ink: #dfe7eb;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--s-md)/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; padding-block: 3.5rem 5rem; display: grid; gap: 4rem; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: var(--s-xl); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: var(--s-lg); font-weight: 700; }
+h3 { font-size: var(--s-md); font-weight: 600; font-family: var(--body); }
+p { margin: 0; max-width: 65ch; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+.eyebrow { font: 500 var(--s-xs)/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+section { display: grid; gap: 1.25rem; }
+header { display: grid; gap: 1rem; }
+.lede { font-size: 1.1875rem; color: var(--muted); }
+.sub { display: grid; gap: 0.75rem; }
+
+/* the one-sentence takeaway that closes several parts */
+.takeaway { font-family: var(--display); font-weight: 600; font-size: 1.1875rem; line-height: 1.35; border-left: 3px solid var(--accent); padding-left: 1rem; max-width: 60ch; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; padding: 0; margin: 0; font-size: var(--s-sm); }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* the story */
+.cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.person { border-top: 2px solid var(--ink); padding-top: 0.75rem; display: grid; gap: 0.35rem; align-content: start; }
+.person p { font-size: var(--s-sm); }
+blockquote { margin: 0; font-style: italic; }
+
+.method { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); counter-reset: step; }
+.method li { padding: 0.9rem 1rem; display: grid; gap: 0.25rem; align-content: start; counter-increment: step; }
+.method li + li { border-left: 1px solid var(--rule); }
+.method li::before { content: counter(step); font: 500 var(--s-xs)/1 var(--mono); color: var(--accent); }
+.method b { font-family: var(--display); font-size: var(--s-md); }
+.method span { font-size: var(--s-xs); color: var(--muted); line-height: 1.45; }
+@media (max-width: 40rem) {
+  .method { grid-template-columns: 1fr 1fr; }
+  .method li:nth-child(3) { border-left: 0; }
+  .method li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+.runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.panel { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.panel p, .panel li { font-size: var(--s-sm); }
+
+/* the bug, step by step */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: s; }
+.steps > li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 0 0.75rem; }
+.steps > li::before { content: counter(s); font: 500 var(--s-sm)/1 var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; }
+.steps > li > div { display: grid; gap: 0.35rem; padding-top: 0.15rem; }
+.big { font: 500 1.5rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.big.bad { color: var(--bad); }
+.big.good { color: var(--good); }
+
+.sum { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; }
+.sum table { width: 100%; border-collapse: collapse; font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
+.sum th, .sum td { text-align: left; padding: 0.65rem 1rem; border-bottom: 1px solid var(--rule); white-space: nowrap; vertical-align: top; }
+.sum tr:last-child td { border-bottom: 0; }
+.sum th { font: 500 var(--s-xs)/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sum td.num, .sum th.num { text-align: right; }
+.sum td.num { font-family: var(--mono); }
+.sum .wrong td { background: var(--bad-soft); }
+.sum .wrong .num:last-child { color: var(--bad); font-weight: 500; }
+.sum .right .num:last-child { color: var(--good); font-weight: 500; }
+.sum.wrap th, .sum.wrap td { white-space: normal; }
+.sum.wrap td:first-child { font-weight: 500; min-width: 9rem; }
+
+/* the brief: asked for vs missing */
+.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 40rem) { .brief { grid-template-columns: 1fr; } }
+.checklist { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.checklist li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.5rem; font-size: var(--s-sm); }
+.checklist li::before { font-family: var(--mono); font-weight: 500; }
+.checklist.yes li::before { content: "✓"; color: var(--good); }
+.checklist.no li::before { content: "✗"; color: var(--bad); }
+.panel.missing { border-color: var(--bad); background: var(--bad-soft); }
+.panel.missing .eyebrow { color: var(--bad); }
+
+/* terminal output */
+.term { background: var(--term); color: var(--term-ink); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0; overflow-x: auto; font: 400 var(--s-xs)/1.65 var(--mono); }
+.term .p { color: #7fb8b3; }
+.term .ok { color: #8fd6a5; }
+.term .no { color: #f2a19a; }
+.term .hi { color: #ffffff; font-weight: 500; }
+
+/* branch map */
+.map { list-style: none; margin: 0; padding: 0; display: grid; }
+.stop { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0 1rem; }
+.rail { position: relative; display: flex; justify-content: center; }
+.rail::before { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+.stop:first-child .rail::before { top: 1.6rem; }
+.stop:last-child .rail::before { bottom: auto; height: 1.6rem; }
+.dot { position: relative; margin-top: 1.15rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--sheet); border: 2px solid var(--accent); }
+.stop.bad .dot { border-color: var(--bad); background: var(--bad); }
+.stop.merge .dot { background: var(--accent); }
+.body { padding-block: 0.8rem 1.6rem; display: grid; gap: 0.45rem; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.75rem; }
+.branch { font: 500 var(--s-md)/1.3 var(--mono); }
+.move { font-size: var(--s-sm); color: var(--muted); }
+.slide { font: 500 var(--s-xs)/1 var(--mono); color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.4rem; }
+.body p { font-size: var(--s-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { font: 500 var(--s-xs)/1 var(--mono); padding: 0.3rem 0.5rem; border-radius: 3px; background: var(--good-soft); color: var(--good); font-variant-numeric: tabular-nums; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.gate { background: var(--accent-soft); color: var(--accent); }
+.cmd { font: 400 var(--s-xs)/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.cmd::before { content: "$ "; color: var(--accent); }
+
+.reveal { background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.1rem 1.25rem; display: grid; gap: 0.6rem; }
+.reveal pre { margin: 0; overflow-x: auto; font: 400 var(--s-xs)/1.6 var(--mono); }
+.reveal .add { color: var(--good); }
+
+/* lessons */
+.lessons { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; counter-reset: l; }
+.lessons li { counter-increment: l; display: grid; grid-template-columns: 2rem 1fr; gap: 0 0.75rem; }
+.lessons li::before { content: counter(l); font: 500 var(--s-sm)/1.6 var(--mono); color: var(--accent); }
+.lessons b { display: block; }
+.lessons span { font-size: var(--s-sm); color: var(--muted); }
+
+footer { font-size: var(--s-xs); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 1rem; }
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">LS1 · Working-Method Studio</span>
+    <h1>A small refactor, a full evidence trail</h1>
+    <p class="lede">An AI tidies up some payment code. Every test passes, and the code is still wrong by one paisa. This page explains what happened, why the AI missed it, how it got caught, and what the demo wants you to take away.</p>
+    <ul class="toc" aria-label="Contents">
+      <li><a href="#story">1. The story</a></li>
+      <li><a href="#bug">2. The bug</a></li>
+      <li><a href="#missed">3. Why the AI missed it</a></li>
+      <li><a href="#map">4. Branch map</a></li>
+      <li><a href="#log">5. Decision log</a></li>
+      <li><a href="#lessons">6. What to take away</a></li>
+    </ul>
+  </header>
+
+  <!-- 1 -->
+  <section aria-labelledby="story">
+    <span class="eyebrow">Part 1</span>
+    <h2 id="story">The story</h2>
+    <p>A payments team needs <code>calculateFee</code> cleaned up before the next release. About 40,000 transactions a day go through it. Last year a "harmless" cleanup changed how half a paisa was rounded, and nobody noticed for six weeks.</p>
+
+    <div class="cast">
+      <div class="person">
+        <h3>Priya</h3>
+        <p>Developer on the payments team. She does the cleanup with an AI assistant, and practises on a smaller function, <code>applyFxMarkup</code>, first.</p>
+      </div>
+      <div class="person">
+        <h3>Meera</h3>
+        <p>The new engineering lead, who has to approve the merge.</p>
+        <blockquote>"I'll approve this merge with evidence it's safe. Not just a green build."</blockquote>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>The method Priya follows</h3>
+      <ol class="method">
+        <li><b>Context</b><span>Write the rules down in <code>CLAUDE.md</code> so the AI knows them.</span></li>
+        <li><b>Delegate</b><span>Give the AI a task brief that lists the checks it must pass.</span></li>
+        <li><b>Verify</b><span>Read the change and run the checks yourself, including real data.</span></li>
+        <li><b>Record</b><span>Write down why it's safe and who approved it, then merge.</span></li>
+      </ol>
+      <p>The rule: nothing is merged without a <strong>passing test</strong> and a <strong>written decision</strong>.</p>
+    </div>
+
+    <div class="sub">
+      <h3>The story is told twice</h3>
+      <div class="runs">
+        <div class="panel">
+          <span class="eyebrow">Instructor demo</span>
+          <h3><code>applyFxMarkup</code>, 1.5%</h3>
+          <p>Shown in class on the <code>demo/*</code> branches. The AI's version is wrong on 28 of 500 sample transactions.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Your lab</span>
+          <h3><code>calculateFee</code>, three price tiers</h3>
+          <p>You repeat it from <code>main</code> using <code>LAB.md</code>. The AI's version is likely to be wrong on 5 of 2,000 transactions (₹58.00 gives 14 paise instead of 15). The worked answer is on <code>solution</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section aria-labelledby="bug">
+    <span class="eyebrow">Part 2</span>
+    <h2 id="bug">The bug, in plain words</h2>
+    <p class="takeaway">The AI used decimals. The computer's decimals are very slightly off, and at exactly half a paisa that tiny error made it round the wrong way.</p>
+
+    <ol class="steps">
+      <li><div>
+        <h3>The rule</h3>
+        <p>When a fee comes out as half a paisa, the company rounds <strong>up</strong>. 16.5 paise becomes 17 paise, the same way 2.5 rounds to 3 in school.</p>
+      </div></li>
+      <li><div>
+        <h3>What should happen</h3>
+        <p>The FX markup is 1.5%. On ₹11.00 (1,100 paise): 1,100 × 1.5% = 16.5 paise. Rounded up, the customer pays:</p>
+        <span class="big good">17 paise</span>
+      </div></li>
+      <li><div>
+        <h3>What the AI's code did</h3>
+        <p>It asked the computer to work out 16.5, and the computer answered <code>16.499999999999996</code>. That's just under half, so it rounded <strong>down</strong>:</p>
+        <span class="big bad">16 paise</span>
+        <p>The customer was charged one paisa too little. That's the bug.</p>
+      </div></li>
+      <li><div>
+        <h3>Why the computer is slightly off</h3>
+        <p>Computers can't store some decimals exactly. Writing ⅓ as a decimal is the same problem: 0.3333333… has to stop somewhere, so it's never exactly ⅓. The computer stores 0.015 (1.5%) as something extremely close but not exact. Usually that doesn't matter. At exactly .5, a tiny bit too little flips the rounding from up to down.</p>
+      </div></li>
+      <li><div>
+        <h3>Why the old code was fine</h3>
+        <p>The old code never used decimals. It worked only with whole numbers (1100, 150, 10000), and computers handle whole numbers exactly.</p>
+      </div></li>
+    </ol>
+
+    <div class="sum" role="region" aria-label="The two calculations for ₹11.00 side by side" tabindex="0">
+      <table>
+        <thead><tr><th>₹11.00 at 1.5%</th><th>How it's worked out</th><th class="num">Computer gets</th><th class="num">Charged</th></tr></thead>
+        <tbody>
+          <tr class="right"><td>Old code, whole numbers</td><td class="mono">(1100 × 150 + 5000) ÷ 10000, round down</td><td class="num">17</td><td class="num">17</td></tr>
+          <tr class="wrong"><td>AI's code, decimals</td><td class="mono">1100 ÷ 100 × 0.015 × 100, round</td><td class="num">16.499999999999996</td><td class="num">16</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">
+      <h3>Why nobody noticed</h3>
+      <ul>
+        <li>On most amounts the tiny error doesn't change the answer, so most fees came out right.</li>
+        <li>It only breaks where the fee is exactly x.5 paise: ₹11.00, ₹15.00, ₹19.00 and so on.</li>
+        <li>The existing tests only used round amounts like ₹100.00, so <strong>every test passed</strong>.</li>
+        <li>Only <code>npm run reconcile</code>, which replays 500 real transactions from finance, caught it: <strong>28 of 500 were one paisa off</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <h3>Why one paisa matters</h3>
+      <p>This code handles about 40,000 transactions a day. Small errors add up, and finance's books stop matching the bank's. Last year's bug was exactly this kind.</p>
+    </div>
+
+    <div class="sub">
+      <h3>See it yourself</h3>
+      <pre class="term"><span class="p">$</span> node -e "console.log(11 * 0.015 * 100)"
+<span class="no">16.499999999999996</span></pre>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section aria-labelledby="missed">
+    <span class="eyebrow">Part 3</span>
+    <h2 id="missed">Why the AI missed it</h2>
+    <p class="takeaway">The AI did what it was asked. Nobody asked it to run reconcile, and that gap was left in on purpose for the demo.</p>
+
+    <p>The task brief <code>docs/tasks/T-000-fx.md</code> (on <code>demo/2-brief</code>) lists the checks the AI must pass:</p>
+    <div class="brief">
+      <div class="panel">
+        <span class="eyebrow">What the brief asked for</span>
+        <ul class="checklist yes">
+          <li>Tests pass (<code>npm run check</code>)</li>
+          <li>The function signature is unchanged</li>
+          <li>Bad amounts are still rejected</li>
+          <li>No magic numbers</li>
+          <li><code>npm run boundaries</code> passes</li>
+        </ul>
+      </div>
+      <div class="panel missing">
+        <span class="eyebrow">What it left out</span>
+        <ul class="checklist no">
+          <li>Every row of the FX reconciliation sample matches (<code>npm run reconcile</code>, 500 / 500)</li>
+          <li>Half-paisa amounts round up (₹11.00 → 17 paise)</li>
+        </ul>
+      </div>
+    </div>
+    <p>The prompt given to the AI only said <em>"After each change, run npm run check."</em> So the AI ran the tests, saw green, and reported that it was done.</p>
+
+    <div class="sub">
+      <h3>The context file did mention it</h3>
+      <p><code>CLAUDE.md</code> says reconcile must show every row matching, and that decimal rates such as <code>0.015</code> are never allowed. The AI broke both rules anyway. A rule sitting in the background is weaker than a clear instruction in the task itself.</p>
+      <p>Whatever the instructions say, <strong>you still run reconcile yourself</strong>. "Done" from the AI is a claim, and you check it.</p>
+    </div>
+
+    <p class="muted">The AI's code on <code>demo/3-ai-refactor</code> is a prepared recording, set up so the mistake shows every time. A live AI might make the same mistake, or might not.</p>
+  </section>
+
+  <!-- 4 -->
+  <section aria-labelledby="map">
+    <span class="eyebrow">Part 4</span>
+    <h2 id="map">Branch map: the demo, slides 18–20</h2>
+    <p class="muted">Each branch is one prepared step. If a live run goes wrong or runs long, the instructor switches to the next branch. The chips show what <code>npm run reconcile</code> and <code>npm run merge-check</code> print on that branch.</p>
+
+    <ol class="map">
+      <li class="stop">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/0-start</span><span class="move">Intro</span><span class="slide">slide 18</span></div>
+          <p>The same commit as <code>main</code>. <code>applyFxMarkup</code> is messy but correct: unexplained numbers, nested ifs, and an old comment that wrongly says the markup is 1.25%.</p>
+          <div class="chips"><span class="chip">fx 500 / 500</span></div>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/1-context</span><span class="move">Move 1 · Context</span><span class="slide">slide 19</span></div>
+          <p>Adds <code>CLAUDE.md</code>: the money rules (whole paise, round half up, never a decimal rate like <code>0.015</code>), the "Never" rules and what counts as done. Also <code>.claude/settings.json</code>, which stops the AI from running <code>git push</code> or reading <code>.env</code>, plus a Copilot copy of the context file.</p>
+          <div class="chips"><span class="chip">fx 500 / 500</span></div>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/2-brief</span><span class="move">Move 2 · Brief</span><span class="slide">slide 19</span></div>
+          <p>Adds the task brief <code>docs/tasks/T-000-fx.md</code>. Each item names the check that proves it, but the reconcile check is <strong>left out on purpose</strong> (see <a href="#missed">Part 3</a>). The instructor doesn't mention this until slide 20.</p>
+          <div class="chips"><span class="chip">fx 500 / 500</span></div>
+        </div>
+      </li>
+      <li class="stop bad">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/3-ai-refactor</span><span class="move">Moves 3–4 · Delegate, Verify</span><span class="slide">slide 19</span></div>
+          <p>The AI's recorded cleanup. It looks better, with named constants and a doc comment, but it switches to decimals (<code>amountPaise / 100 × 0.015</code>, then <code>Math.round</code>). All 18 tests pass. Reconcile fails.</p>
+          <div class="chips"><span class="chip">18 tests pass</span><span class="chip bad">fx 472 / 500 · 28 wrong</span></div>
+          <span class="cmd">git diff demo/2-brief -- src/fx</span>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/4-corrected</span><span class="move">Move 5 · Correct</span><span class="slide">slide 19</span></div>
+          <p>First, new tests for ₹11.00, ₹15.00, ₹19.00, ₹67.00 and ₹85,435.00, which fail on the AI's code. Then the fix: back to whole-number maths, <code>(amountPaise × 150 + 5000) ÷ 10000</code>. The brief now includes the reconcile check.</p>
+          <div class="chips"><span class="chip">23 tests pass</span><span class="chip">fx 500 / 500</span></div>
+        </div>
+      </li>
+      <li class="stop">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/5-merged</span><span class="move">Move 6 · Record</span><span class="slide">slide 19</span></div>
+          <p>Adds the decision log <code>docs/decisions/DL-000-fx.md</code> (see <a href="#log">Part 5</a>). It admits the checks cover many amounts but not every possible one, and Meera signs off on that.</p>
+          <div class="chips"><span class="chip">fx 500 / 500</span><span class="chip gate">READY TO MERGE</span></div>
+        </div>
+      </li>
+      <li class="stop merge">
+        <div class="rail"><span class="dot"></span></div>
+        <div class="body">
+          <div class="head"><span class="branch">demo/main-after</span><span class="move">Merge</span><span class="slide">slide 19</span></div>
+          <p>The merge commit, "T-000-fx, DL-000-fx approved by Meera". The finished evidence trail.</p>
+          <div class="chips"><span class="chip gate">READY TO MERGE</span></div>
+          <span class="cmd">git log --oneline --graph demo/main-after -8</span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="reveal">
+      <span class="eyebrow">Slide 20 · The reveal</span>
+      <p>Comparing the first brief with the corrected one shows the missing lines. The AI met every item it was given. The gap was in our brief.</p>
+      <pre><span class="muted">$ git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md</span>
+<span class="add">+ Every row of the FX reconciliation sample matches: proved by npm run reconcile (fx: 500 / 500)</span>
+<span class="add">+ Half-paisa amounts round half-up (₹11.00 → 17 paise): proved by the half-paisa tests</span>
+<span class="add">+ npm run reconcile</span></pre>
+      <p class="muted">"Your lab is the same ticket on <code>calculateFee</code>. Find the gap before it finds you."</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section aria-labelledby="log">
+    <span class="eyebrow">Part 5</span>
+    <h2 id="log">The decision log, and the merge check</h2>
+    <p class="takeaway">A decision log is a short note you write before merging that says why the change is safe, what could still be wrong, and who approved it.</p>
+
+    <div class="sub">
+      <h3>Why it's needed</h3>
+      <p>After the fix, Priya wants to merge. Meera asks, "How do I know this is safe?" "The tests pass" is no longer a good answer, because the tests passed on the buggy code too. The log is where Priya writes down the real evidence.</p>
+      <p>Last year, after the six-week bug, nobody could say who had approved the change or what had been checked. The log makes sure that question always has an answer.</p>
+    </div>
+
+    <div class="sum wrap" role="region" aria-label="What the FX decision log says" tabindex="0">
+      <table>
+        <thead><tr><th>Meera's question</th><th>What Priya wrote in DL-000-fx</th></tr></thead>
+        <tbody>
+          <tr><td>What are we changing?</td><td>The AI's cleaner code, with the rounding bug fixed</td></tr>
+          <tr><td>How did you check it?</td><td>All tests pass, including new half-paisa tests. Reconcile: 500 / 500 and 2,000 / 2,000.</td></tr>
+          <tr><td>What could still be wrong? <span class="muted">("Residual risk")</span></td><td>The sample and the tests cover many amounts, but not every possible amount</td></tr>
+          <tr><td>Who's okay with that risk? <span class="muted">("Approved by")</span></td><td>Meera, engineering lead, payments</td></tr>
+          <tr><td>When should we look again?</td><td>If the FX rate changes or a new currency is added</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">
+      <h3>When you need one</h3>
+      <ul>
+        <li><strong>In this lab:</strong> every time you want to merge. You copy <code>docs/decisions/TEMPLATE.md</code> to <code>DL-001.md</code> and replace every <code>&lt;placeholder&gt;</code> with real words.</li>
+        <li><strong>At a real job:</strong> mostly for risky changes, such as code that handles money or code an AI wrote that a person must sign off on. Small fixes don't need one.</li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <h3>What <code>npm run merge-check</code> does</h3>
+      <p>It's a final "am I allowed to merge?" checklist. It checks four things and answers yes or no. It doesn't merge anything; you still do that yourself.</p>
+      <div class="sum wrap" role="region" aria-label="The four merge-check checks" tabindex="0">
+        <table>
+          <thead><tr><th>Check</th><th>The question it answers</th></tr></thead>
+          <tbody>
+            <tr><td><code>npm run check</code></td><td>Do all the tests pass, with no lint or type errors?</td></tr>
+            <tr><td><code>npm run reconcile</code></td><td>Do our fees match finance's real sample transactions?</td></tr>
+            <tr><td><code>npm run boundaries</code></td><td>Is the fees code still kept apart from the ledger code?</td></tr>
+            <tr><td>Decision log</td><td>Is there a <code>DL-*.md</code> on this branch, with "Residual risk" and "Approved by" filled in?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="term"><span class="p">$</span> npm run merge-check            <span class="p"># on demo/5-merged</span>
+<span class="ok">✓</span> npm run check
+<span class="ok">✓</span> npm run reconcile
+<span class="ok">✓</span> npm run boundaries
+<span class="ok">✓</span> decision log: docs/decisions/DL-000-fx.md
+<span class="ok">✓</span> docs/decisions/DL-000-fx.md: "Residual risk" filled in
+<span class="ok">✓</span> docs/decisions/DL-000-fx.md: "Approved by" filled in
+
+<span class="hi">READY TO MERGE</span></pre>
+      <pre class="term"><span class="p">$</span> npm run merge-check            <span class="p"># on main, before the lab</span>
+<span class="no">✗</span> decision log: no docs/decisions/DL-*.md added or changed on this branch
+
+<span class="no">NOT READY TO MERGE. Missing:</span>
+  1. write docs/decisions/DL-001.md from docs/decisions/TEMPLATE.md</pre>
+      <p class="muted">The check only confirms the two fields aren't empty or still template text. It can't tell whether what you wrote is true. That part is up to you and your reviewer.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section aria-labelledby="lessons">
+    <span class="eyebrow">Part 6</span>
+    <h2 id="lessons">What the demo wants you to understand</h2>
+    <p class="takeaway">An AI can write code that looks better and passes every test, and still be wrong. Prove it's right before you trust it.</p>
+
+    <ol class="lessons">
+      <li><div><b>Write the rules down for the AI.</b><span>It only knows what you tell it. That's the job of <code>CLAUDE.md</code>.</span></div></li>
+      <li><div><b>Written rules aren't enough on their own.</b><span>The AI broke the "no decimals" rule anyway. Context lowers the chance of mistakes; it doesn't remove them.</span></div></li>
+      <li><div><b>Green tests don't mean correct code.</b><span>Tests only catch what someone thought to test. These only tried round amounts.</span></div></li>
+      <li><div><b>Check against real data.</b><span><code>npm run reconcile</code> found 28 wrong fees that every test missed.</span></div></li>
+      <li><div><b>Test first, then fix.</b><span>A test that fails on the bad code and passes on the fixed code stops the bug from quietly coming back.</span></div></li>
+      <li><div><b>Write down the decision.</b><span>The decision log is the evidence Meera asked for, with a name on it.</span></div></li>
+      <li><div><b>The gap was in our instructions.</b><span>The brief never asked for reconcile. Put the check that matters into the brief, and still run it yourself.</span></div></li>
+    </ol>
+
+    <div class="panel">
+      <span class="eyebrow">For your lab</span>
+      <p>The lab is the same situation on <code>calculateFee</code>. When you write <code>docs/tasks/T-001.md</code>, make reconcile one of the checks (the reference brief on <code>solution</code> puts it first). Expect the AI to get ₹58.00 wrong (14 paise instead of 15), run reconcile yourself, add tests for the half-paisa amounts, fix the code, and write <code>DL-001.md</code> before you merge.</p>
+    </div>
+  </section>
+
+  <footer>Results come from running each branch of <span class="mono">ls1-payments-lab</span> on 1 Dec 2026.</footer>
+</main>

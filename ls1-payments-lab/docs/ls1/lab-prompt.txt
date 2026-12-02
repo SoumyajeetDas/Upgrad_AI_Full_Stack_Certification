@@ -1,0 +1,6 @@
+Read docs/tasks/T-001.md and CLAUDE.md.
+Propose a plan to refactor calculateFee that meets every
+acceptance criterion. Only change files that are in scope.
+After each change, run npm run check.
+Do not stop until it passes and every criterion has a test.
+Then list what you changed and anything you were unsure about.

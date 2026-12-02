@@ -1,0 +1,31 @@
+{
+  "name": "ls1-payments-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LS1 Working-Method Studio: a tiny payments service for an AI-assisted refactor with a full evidence trail",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run test --silent && npm run lint --silent && npm run typecheck --silent",
+    "reconcile": "tsx scripts/reconcile.ts",
+    "boundaries": "tsx scripts/boundaries.ts",
+    "merge-check": "tsx scripts/merge-check.ts",
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
